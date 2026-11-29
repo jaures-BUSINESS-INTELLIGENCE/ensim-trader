@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Test des flux</title></head>
+<body>
+<h1>Test des flux - pas encore le tableau de bord</h1>
+<pre id="out">Chargement...</pre>
+<script>
+const MARKET_URL = "https://raw.githubusercontent.com/exofri/ensim-trade-center/refs/heads/main/docs/data/market.json";
+const HOLDINGS_URL = "https://raw.githubusercontent.com/exofri/ensim-trade-center/refs/heads/main/traders/franck/holdings.json";
+
+async function get(url, asText) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + " -> " + r.status);
+  return asText ? r.text() : r.json();
+}
+
+(async () => {
+  const out = document.getElementById("out");
+  try {
+    const market = await get(MARKET_URL);
+    const holdings = await get(HOLDINGS_URL);
+    let txt = "MARCHE : " + market.history.length + " lignes, dernier pas t=" + market.history.at(-1).t + "\n";
+    txt += "Dernier prix : " + JSON.stringify(market.history.at(-1)) + "\n\n";
+    txt += "MES AVOIRS : " + JSON.stringify(holdings) + "\n\n";
+    for (const f of ["data/decision_log.csv", "data/baselines_log.csv"]) {
+      try {
+        const t = await get(f, true);
+        txt += f + " : " + (t.trim().split("\n").length - 1) + " lignes\n";
+      } catch (e) {
+        txt += f + " : introuvable (" + e.message + ")\n";
+      }
+    }
+    out.textContent = txt;
+  } catch (e) {
+    out.textContent = "Erreur : " + e;
+  }
+})();
+</script>
+</body>
+</html>
