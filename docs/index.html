@@ -6,47 +6,60 @@
 <title>ENSIM Trade Center - tableau de bord de franck</title>
 <style>
 :root{
-  --bg:#f6f7f9; --card:#ffffff; --text:#1b1f24; --muted:#5d6672; --line:#dfe3e8;
+  --bg:#f3f5f8; --card:#ffffff; --text:#16202b; --muted:#5d6672; --line:#e1e5ea; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.05);
   --me:#2563eb; --t1:#d97706; --t2:#0f9d58; --t3:#8e44ad;
   --ok:#0f7b3f; --warn:#b42318; --wait:#8a6100; --okbg:#e6f4ec; --warnbg:#fdecea; --waitbg:#fff4d6;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0f1318; --card:#181d24; --text:#e8ebef; --muted:#9aa4b1; --line:#2b333d;
+    --bg:#0e1217; --card:#171c23; --text:#e8ebef; --muted:#9aa4b1; --line:#29313b; --shadow:none;
     --me:#6ea1ff; --t1:#f0b04b; --t2:#4cc38a; --t3:#c08be0;
     --ok:#6fdc9c; --warn:#ff8a80; --wait:#f0c96a; --okbg:#12301f; --warnbg:#3a1a18; --waitbg:#3a2f12;
   }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:22px;margin:0 0 4px}
-h2{font-size:18px;margin:36px 0 4px}
+main{max-width:1120px;margin:0 auto;padding:22px 16px 56px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:18px;margin:40px 0 4px;display:flex;align-items:center;gap:10px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--me);color:#fff;font-size:14px;font-weight:700;flex:none}
 .sub{color:var(--muted);margin:0 0 14px}
 .grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.card h3{font-size:13px;margin:0 0 6px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.g2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.card h3{font-size:12.5px;margin:0 0 8px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .big{font-size:30px;font-weight:700;line-height:1.1}
 .small{font-size:13px;color:var(--muted)}
+/* voyants */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:6px 0 2px}
+.tile{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--muted);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.tile .lab{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tile .val{font-size:26px;font-weight:700;line-height:1.2;margin:2px 0}
+.tile .note{font-size:13px;color:var(--muted)}
+.tile.ok{border-left-color:var(--ok)} .tile.warn{border-left-color:var(--warn)} .tile.wait{border-left-color:var(--wait)}
+.tile.ok .val{color:var(--ok)} .tile.warn .val{color:var(--warn)} .tile.wait .val{color:var(--wait)}
 .verdict{border-radius:10px;padding:10px 14px;margin:10px 0 14px;font-weight:600}
 .v-ok{background:var(--okbg);color:var(--ok)} .v-warn{background:var(--warnbg);color:var(--warn)} .v-wait{background:var(--waitbg);color:var(--wait)}
 .chartbox{position:relative;height:300px}
 .chartbox.s{height:230px}
+.chartbox.xs{height:180px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .pos{color:var(--ok)} .neg{color:var(--warn)}
-.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar{display:flex;height:28px;border-radius:7px;overflow:hidden;border:1px solid var(--line)}
 .bar div{display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;white-space:nowrap}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:8px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
 .tablewrap{overflow-x:auto}
 #logTable{min-width:760px}
 #logTable td{white-space:nowrap}
-footer{margin-top:40px;color:var(--muted);font-size:12.5px}
+.key{font-size:12.5px;color:var(--muted);margin-top:8px}
+.tri-up,.tri-down{display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;vertical-align:middle;margin-right:4px}
+.tri-up{border-bottom:9px solid var(--ok)} .tri-down{border-top:9px solid var(--warn)}
+footer{margin-top:44px;color:var(--muted);font-size:12.5px}
 code{background:var(--line);padding:1px 5px;border-radius:4px}
 </style>
 </head>
@@ -54,12 +67,13 @@ code{background:var(--line);padding:1px 5px;border-radius:4px}
 <main>
 <h1>ENSIM Trade Center - tableau de bord de franck</h1>
 <p class="sub" id="head">Chargement...</p>
+<div class="tiles" id="tiles"></div>
 
 <!-- ============ REGLAGES A TOI : change ces valeurs ============ -->
 <script>
 const CFG = {
   RISK_THRESHOLD: 0.15,   // pire chute toleree (0.15 = 15 %)  -> TON choix
-  MIN_TICKS: 10,          // nb de ticks enregistres avant d'agir sur un reglage -> TON choix         // nb de ticks enregistres avant d'agir sur un reglage -> TON choix
+  MIN_TICKS: 10,          // nb de ticks enregistres avant d'agir sur un reglage -> TON choix
   SHOW_POINTS: 150,       // nb de points de prix affiches dans les graphiques de signal
   // copie de PARAMS de scripts/algorithm.py : garde-les identiques
   PARAMS: { A:{n:50,k:1,bias:0}, B:{n:75,k:3,bias:0.1}, C:{n:25,k:1,bias:0} },
@@ -67,27 +81,36 @@ const CFG = {
 };
 </script>
 
-<h2>1. Est-ce que je bats les baselines ?</h2>
+<h2><span class="badge">1</span>Est-ce que je bats les baselines ?</h2>
 <p class="sub">Performance : valeur totale (argent + unites x prix), moi contre les trois traders de reference.</p>
 <div class="grid g2">
   <div class="card"><h3>Valeur totale dans le temps</h3><div class="chartbox"><canvas id="perf"></canvas></div><div class="legend" id="perfLegend"></div></div>
-  <div class="card"><h3>Ecart entre moi et chaque baseline</h3><div class="tablewrap"><table id="gapTable"></table></div><p class="small" id="rankText"></p></div>
+  <div class="card">
+    <h3>Ecart entre moi et chaque baseline</h3>
+    <div class="tablewrap"><table id="gapTable"></table></div>
+    <p class="small" id="rankText"></p>
+    <h3 style="margin-top:14px">Mon avance sur random_trader, a chaque tick</h3>
+    <div class="chartbox xs"><canvas id="gapChart"></canvas></div>
+    <p class="key">Barre verte : je suis devant. Barre rouge : je suis derriere.</p>
+  </div>
 </div>
 
-<h2>2. Mon risque est-il trop eleve ?</h2>
-<p class="sub">Risque : pire chute depuis un sommet, agitation de la valeur, et repartition de mon portefeuille.</p>
+<h2><span class="badge">2</span>Mon risque est-il trop eleve ?</h2>
+<p class="sub">Risque : recul depuis mon dernier sommet, agitation de la valeur, et repartition de mon portefeuille.</p>
 <div id="riskVerdict" class="verdict v-wait"></div>
 <div class="grid g2">
-  <div class="card"><h3>Pire chute et volatilite</h3><div class="tablewrap"><table id="riskTable"></table></div><p class="small">Pire chute = plus grand recul entre un sommet et le creux suivant. Volatilite = ecart-type de la variation de valeur d'un tick a l'autre.</p></div>
-  <div class="card"><h3>Exposition de mon portefeuille</h3><div id="expoBar" class="bar"></div><div class="legend" id="expoLegend"></div></div>
+  <div class="card"><h3>Chute depuis mon dernier sommet</h3><div class="chartbox s"><canvas id="underwater"></canvas></div><p class="key">La ligne rouge en pointilles est mon seuil de tolerance.</p></div>
+  <div class="card"><h3>Pire chute et volatilite</h3><div class="tablewrap"><table id="riskTable"></table></div><p class="small">Pire chute = plus grand recul entre un sommet et le creux suivant. Volatilite = ecart-type de la variation de valeur d'un tick a l'autre.</p>
+    <h3 style="margin-top:14px">Repartition de mon portefeuille</h3><div id="expoBar" class="bar"></div><div class="legend" id="expoLegend"></div></div>
 </div>
 
-<h2>3. Dois-je changer un reglage ?</h2>
-<p class="sub">Signal par produit : le prix, sa moyenne sur ma fenetre, et une bande a +/- 1 ecart-type.</p>
+<h2><span class="badge">3</span>Dois-je changer un reglage ?</h2>
+<p class="sub">Signal par produit : prix, moyenne sur ma fenetre, bande a +/- 1 ecart-type, et mes ordres.</p>
 <div id="tuneVerdict" class="verdict v-wait"></div>
 <div class="grid g3" id="signalCards"></div>
+<p class="key"><span class="tri-up"></span>achat &nbsp; <span class="tri-down"></span>vente &nbsp;|&nbsp; zone verte = sous -1 ecart-type (zone d'achat), zone rouge = au-dessus de +1 ecart-type (zone de vente).</p>
 
-<h2>4. Journal de decisions</h2>
+<h2><span class="badge">4</span>Journal de decisions</h2>
 <p class="sub">Les 20 dernieres decisions, avec la raison.</p>
 <div class="card tablewrap"><table id="logTable"></table></div>
 
@@ -100,6 +123,7 @@ Les courbes de performance commencent au premier enregistrement : elles s'allong
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function rgba(hex,a){ let h=hex.replace("#",""); if(h.length===3) h=h.split("").map(c=>c+c).join(""); const n=parseInt(h,16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
 const TRADERS = ["franck","random_trader","random_buyer","random_seller"];
 const LABEL = {franck:"moi (franck)", random_trader:"random_trader", random_buyer:"random_buyer", random_seller:"random_seller"};
 const COLOR = () => ({franck:css("--me"), random_trader:css("--t1"), random_buyer:css("--t2"), random_seller:css("--t3")});
@@ -127,6 +151,13 @@ const pstd = a => { const m=mean(a); return Math.sqrt(mean(a.map(x=>(x-m)**2)));
 function maxDrawdown(v){ let peak=v[0],w=0; for(const x of v){ peak=Math.max(peak,x); w=Math.max(w,(peak-x)/peak);} return w; }
 function volatility(v){ if(v.length<3) return null; const r=[]; for(let i=1;i<v.length;i++) r.push((v[i]-v[i-1])/v[i-1]); return pstd(r); }
 const clip = x => Math.max(-1,Math.min(1,x));
+const tiles = {};
+function setTile(id,label,value,note,cls){
+  const box=document.getElementById("tiles");
+  let el=tiles[id]; if(!el){ el=document.createElement("div"); tiles[id]=el; box.appendChild(el); }
+  el.className="tile "+cls; el.innerHTML=`<div class="lab">${label}</div><div class="val">${value}</div><div class="note">${note}</div>`;
+}
+const axisX = t => ({ticks:{color:css("--muted"),maxTicksLimit:8},grid:{display:false},title:t?{display:true,text:t,color:css("--muted")}:undefined});
 
 (async function main(){
   let market, baseText="", logText="";
@@ -139,12 +170,10 @@ const clip = x => Math.max(-1,Math.min(1,x));
   const hist = market.history, last = hist[hist.length-1];
   const colors = COLOR();
 
-  // ---------- en-tete ----------
   const ticks = [...new Set(base.map(r=>r.t))].sort((a,b)=>a-b);
   document.getElementById("head").textContent =
     `Dernier tick du marche : t=${last.t} (${last.timestamp}). ${ticks.length} tick(s) enregistre(s) dans mes journaux.`;
 
-  // series par trader
   const series = {};
   TRADERS.forEach(tr=>{ const m=new Map(base.filter(r=>r.trader===tr).map(r=>[r.t,r.total])); series[tr]=ticks.map(t=>m.has(t)?m.get(t):null); });
 
@@ -152,24 +181,39 @@ const clip = x => Math.max(-1,Math.min(1,x));
   new Chart(document.getElementById("perf"),{
     type:"line",
     data:{ labels:ticks, datasets:TRADERS.map(tr=>({label:LABEL[tr], data:series[tr], borderColor:colors[tr], backgroundColor:colors[tr],
-      borderWidth: tr==="franck"?3:1.8, pointRadius: ticks.length<15?4:2, tension:.15, spanGaps:true, borderDash: tr==="random_seller"?[6,4]:[] })) },
-    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
-      scales:{ x:{title:{display:true,text:"tick du marche (t)",color:css("--muted")},ticks:{color:css("--muted")},grid:{color:css("--line")}},
-               y:{ticks:{color:css("--muted"),callback:v=>fmt(v)},grid:{color:css("--line")}} } }
+      borderWidth: tr==="franck"?3.5:1.8, pointRadius: ticks.length<15?4:(tr==="franck"?2.5:0), tension:.15, spanGaps:true, borderDash: tr==="random_seller"?[6,4]:[], order: tr==="franck"?0:1 })) },
+    options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:"index",intersect:false}, plugins:{legend:{display:false}},
+      scales:{ x:axisX("tick du marche (t)"), y:{ticks:{color:css("--muted"),callback:v=>fmt(v)},grid:{color:css("--line")}} } }
   });
   document.getElementById("perfLegend").innerHTML = TRADERS.map(tr=>`<span><span class="dot" style="background:${colors[tr]}"></span>${LABEL[tr]}</span>`).join("");
 
   const lastVal = {}; TRADERS.forEach(tr=>{ const s=series[tr].filter(v=>v!==null); lastVal[tr]=s.length?s[s.length-1]:null; });
+  let beaten=null, nBase=0;
   if(lastVal.franck!==null){
     let h=`<tr><th>Contre</th><th class="num">Sa valeur</th><th class="num">Ecart</th></tr>`;
-    TRADERS.filter(t=>t!=="franck").forEach(tr=>{
-      const d=lastVal.franck-lastVal[tr]; const cls=d>=0?"pos":"neg";
+    beaten=0;
+    TRADERS.filter(t=>t!=="franck"&&lastVal[t]!==null).forEach(tr=>{
+      nBase++; const d=lastVal.franck-lastVal[tr]; if(d>0) beaten++;
+      const cls=d>=0?"pos":"neg";
       h+=`<tr><td>${LABEL[tr]}</td><td class="num">${fmt(lastVal[tr])}</td><td class="num ${cls}">${d>=0?"+":""}${fmt(d)} (${d>=0?"+":""}${pct(d/lastVal[tr])})</td></tr>`;
     });
     document.getElementById("gapTable").innerHTML=h;
     const rank=[...TRADERS].filter(t=>lastVal[t]!==null).sort((a,b)=>lastVal[b]-lastVal[a]).indexOf("franck")+1;
     document.getElementById("rankText").innerHTML=`Ma valeur : <b>${fmt(lastVal.franck)}</b> - rang <b>${rank} sur ${TRADERS.filter(t=>lastVal[t]!==null).length}</b>.`;
-  } else document.getElementById("gapTable").innerHTML="<tr><td>Pas encore de donnees.</td></tr>";
+    const cls = beaten===nBase?"ok":(beaten===0?"warn":"wait");
+    setTile("perf","Performance",`${beaten} / ${nBase} baselines battues`,`Valeur ${fmt(lastVal.franck)} - rang ${rank} sur ${nBase+1}`,cls);
+  } else {
+    document.getElementById("gapTable").innerHTML="<tr><td>Pas encore de donnees.</td></tr>";
+    setTile("perf","Performance","-","Pas encore de donnees","wait");
+  }
+  // ecart avec random_trader a chaque tick
+  const gaps = ticks.map((t,i)=> (series.franck[i]!==null&&series.random_trader[i]!==null)? series.franck[i]-series.random_trader[i] : null);
+  new Chart(document.getElementById("gapChart"),{
+    type:"bar",
+    data:{labels:ticks,datasets:[{label:"ecart",data:gaps,backgroundColor:gaps.map(g=>g===null?"transparent":(g>=0?rgba(css("--ok"),.75):rgba(css("--warn"),.75))),borderRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{x:axisX(),y:{ticks:{color:css("--muted"),callback:v=>fmt(v)},grid:{color:css("--line")}}}}
+  });
 
   // ---------- 2. risque ----------
   let rh=`<tr><th>Trader</th><th class="num">Pire chute</th><th class="num">Volatilite</th></tr>`;
@@ -181,10 +225,26 @@ const clip = x => Math.max(-1,Math.min(1,x));
   });
   document.getElementById("riskTable").innerHTML=rh;
   const rv=document.getElementById("riskVerdict");
-  if(dd.franck===null){ rv.className="verdict v-wait"; rv.textContent=`Pas assez de points pour mesurer la chute (${ticks.length} tick enregistre). Seuil fixe : ${pct(CFG.RISK_THRESHOLD)}.`; }
-  else if(dd.franck>CFG.RISK_THRESHOLD){ rv.className="verdict v-warn"; rv.textContent=`Ma pire chute (${pct(dd.franck)}) depasse mon seuil de ${pct(CFG.RISK_THRESHOLD)}.`; }
-  else { rv.className="verdict v-ok"; rv.textContent=`Ma pire chute (${pct(dd.franck)}) reste sous mon seuil de ${pct(CFG.RISK_THRESHOLD)}.`; }
-
+  if(dd.franck===null){
+    rv.className="verdict v-wait"; rv.textContent=`Pas assez de points pour mesurer la chute (${ticks.length} tick enregistre). Seuil fixe : ${pct(CFG.RISK_THRESHOLD)}.`;
+    setTile("risk","Risque","-",`Seuil ${pct(CFG.RISK_THRESHOLD)} - pas assez de points`,"wait");
+  } else if(dd.franck>CFG.RISK_THRESHOLD){
+    rv.className="verdict v-warn"; rv.textContent=`Ma pire chute (${pct(dd.franck)}) depasse mon seuil de ${pct(CFG.RISK_THRESHOLD)}.`;
+    setTile("risk","Risque",`Chute max ${pct(dd.franck)}`,`Au-dessus de mon seuil (${pct(CFG.RISK_THRESHOLD)})`,"warn");
+  } else {
+    rv.className="verdict v-ok"; rv.textContent=`Ma pire chute (${pct(dd.franck)}) reste sous mon seuil de ${pct(CFG.RISK_THRESHOLD)}.`;
+    setTile("risk","Risque",`Chute max ${pct(dd.franck)}`,`Sous mon seuil (${pct(CFG.RISK_THRESHOLD)})`,"ok");
+  }
+  // courbe "sous l'eau"
+  const mineVals=series.franck; let peak=null; const under=mineVals.map(v=>{ if(v===null) return null; peak=peak===null?v:Math.max(peak,v); return (v-peak)/peak; });
+  new Chart(document.getElementById("underwater"),{
+    type:"line",
+    data:{labels:ticks,datasets:[
+      {label:"chute",data:under,borderColor:css("--warn"),backgroundColor:rgba(css("--warn"),.18),fill:"origin",pointRadius:ticks.length<15?3:0,borderWidth:2,tension:.15,spanGaps:true},
+      {label:"seuil",data:ticks.map(()=>-CFG.RISK_THRESHOLD),borderColor:css("--warn"),borderDash:[6,4],borderWidth:1.5,pointRadius:0,fill:false}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{x:axisX(),y:{suggestedMin:-CFG.RISK_THRESHOLD*1.2,max:0,ticks:{color:css("--muted"),callback:v=>(v*100).toFixed(0)+" %"},grid:{color:css("--line")}}}}
+  });
   const mine = base.filter(r=>r.trader==="franck").sort((a,b)=>a.t-b.t).pop();
   if(mine){
     const parts=[["Argent",mine.money,css("--muted")],["A",mine.A*last.A,colors.franck],["B",mine.B*last.B,colors.random_trader],["C",mine.C*last.C,colors.random_buyer]];
@@ -196,12 +256,14 @@ const clip = x => Math.max(-1,Math.min(1,x));
   // ---------- 3. signal par produit ----------
   const tv=document.getElementById("tuneVerdict");
   const nT=ticks.length;
-  if(nT<CFG.MIN_TICKS){ tv.className="verdict v-wait"; tv.textContent=`Trop tot pour toucher a un reglage : ${nT}/${CFG.MIN_TICKS} ticks enregistres. Ne change rien.`; }
-  else{
+  if(nT<CFG.MIN_TICKS){
+    tv.className="verdict v-wait"; tv.textContent=`Trop tot pour toucher a un reglage : ${nT}/${CFG.MIN_TICKS} ticks enregistres. Ne change rien.`;
+    setTile("tune","Reglages",`${nT} / ${CFG.MIN_TICKS} ticks`,"Trop tot : je garde mes reglages","wait");
+  } else {
     const a=series.franck.slice(-CFG.MIN_TICKS), b=series.random_trader.slice(-CFG.MIN_TICKS);
     const below=a.every((v,i)=>v!==null&&b[i]!==null&&v<b[i]);
-    if(below){ tv.className="verdict v-warn"; tv.textContent=`Je suis sous random_trader depuis ${CFG.MIN_TICKS} ticks : reglage a revoir.`; }
-    else { tv.className="verdict v-ok"; tv.textContent=`Pas sous random_trader sur les ${CFG.MIN_TICKS} derniers ticks : je garde mes reglages.`; }
+    if(below){ tv.className="verdict v-warn"; tv.textContent=`Je suis sous random_trader depuis ${CFG.MIN_TICKS} ticks : reglage a revoir.`; setTile("tune","Reglages","A revoir",`Sous random_trader depuis ${CFG.MIN_TICKS} ticks`,"warn"); }
+    else { tv.className="verdict v-ok"; tv.textContent=`Pas sous random_trader sur les ${CFG.MIN_TICKS} derniers ticks : je garde mes reglages.`; setTile("tune","Reglages","Je garde",`Pas sous random_trader sur ${CFG.MIN_TICKS} ticks`,"ok"); }
   }
   const box=document.getElementById("signalCards"); box.innerHTML="";
   ["A","B","C"].forEach(p=>{
@@ -211,22 +273,32 @@ const clip = x => Math.max(-1,Math.min(1,x));
     prices.forEach((_,i)=>{ if(i+1<n){m.push(null);hi.push(null);lo.push(null);return;} const w=prices.slice(i+1-n,i+1); const mu=mean(w),sd=pstd(w); m.push(mu);hi.push(mu+sd);lo.push(mu-sd); });
     const w=prices.slice(-n), mu=mean(w), sd=pstd(w), z=sd===0?0:(prices[prices.length-1]-mu)/sd, sig=clip(-z/k+bias);
     const act = sig>0.005?`achat ${fmt(sig*100)} unites`:(sig<-0.005?`vente ${fmt(-sig*100)} unites`:"aucun ordre");
+    const zc = sig>0.005?"pos":(sig<-0.005?"neg":"");
     const card=document.createElement("div"); card.className="card";
     card.innerHTML=`<h3>Produit ${p} - fenetre ${n}, k=${k}${bias?`, biais ${bias}`:""}</h3>
       <div class="big">z = ${z>=0?"+":""}${z.toFixed(2)}</div>
-      <div class="small">signal ${sig>=0?"+":""}${sig.toFixed(2)} : <b>${act}</b></div>
+      <div class="small">signal ${sig>=0?"+":""}${sig.toFixed(2)} : <b class="${zc}">${act}</b></div>
       <div class="chartbox s"><canvas id="sig${p}"></canvas></div>`;
     box.appendChild(card);
     const s=CFG.SHOW_POINTS, sl=a=>a.slice(-s);
+    const slT=sl(ts);
+    // mes ordres reels (journal) places sur le prix
+    const dec=new Map(log.filter(r=>r.product===p).map(r=>[+r.market_t,+r.decision]));
+    const orders=slT.map((t,i)=> dec.has(t)&&Math.abs(dec.get(t))>0.005 ? sl(prices)[i] : null);
+    const upC=css("--ok"), dnC=css("--warn");
     new Chart(document.getElementById("sig"+p),{
       type:"line",
-      data:{labels:sl(ts),datasets:[
-        {label:"prix",data:sl(prices),borderColor:css("--me"),borderWidth:2,pointRadius:0,tension:.1},
-        {label:"moyenne",data:sl(m),borderColor:css("--muted"),borderWidth:1.5,pointRadius:0},
-        {label:"+1 ecart-type",data:sl(hi),borderColor:css("--muted"),borderWidth:1,borderDash:[4,4],pointRadius:0},
-        {label:"-1 ecart-type",data:sl(lo),borderColor:css("--muted"),borderWidth:1,borderDash:[4,4],pointRadius:0}]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},animation:false,
-        scales:{x:{ticks:{color:css("--muted"),maxTicksLimit:6},grid:{display:false}},y:{ticks:{color:css("--muted")},grid:{color:css("--line")}}}}
+      data:{labels:slT,datasets:[
+        {label:"prix",data:sl(prices),borderColor:css("--me"),borderWidth:2,pointRadius:0,tension:.1,order:1},
+        {label:"moyenne",data:sl(m),borderColor:css("--muted"),borderWidth:1.5,pointRadius:0,order:3},
+        {label:"+1 ecart-type",data:sl(hi),borderColor:rgba(css("--warn"),.7),backgroundColor:rgba(css("--warn"),.10),fill:"end",borderWidth:1,borderDash:[4,4],pointRadius:0,order:4},
+        {label:"-1 ecart-type",data:sl(lo),borderColor:rgba(css("--ok"),.7),backgroundColor:rgba(css("--ok"),.10),fill:"start",borderWidth:1,borderDash:[4,4],pointRadius:0,order:5},
+        {label:"mes ordres",data:orders,showLine:false,pointStyle:"triangle",pointRadius:7,pointHoverRadius:9,
+          pointRotation:c=>{const t=slT[c.dataIndex]; return dec.has(t)&&dec.get(t)<0?180:0;},
+          pointBackgroundColor:c=>{const t=slT[c.dataIndex]; return dec.has(t)&&dec.get(t)<0?dnC:upC;},
+          pointBorderColor:css("--card"),pointBorderWidth:1.5,order:0}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},animation:false,interaction:{mode:"index",intersect:false},
+        scales:{x:axisX(),y:{ticks:{color:css("--muted")},grid:{color:css("--line")}}}}
     });
   });
 
