@@ -1,0 +1,4 @@
+run_at,market_t,product,price,z,raw_signal,decision,reason,money,units,total_value
+2026-11-29T19:56:48Z,394,A,5.5218,1.07,-1.0,-1.0,z=+1.07 sur 50 pas : prix au-dessus de sa moyenne -> vente,1972.81,914.5,20356.0
+2026-11-29T19:56:48Z,394,B,12.9582,1.652,-0.451,-0.451,z=+1.65 sur 75 pas : prix au-dessus de sa moyenne -> vente,1972.81,954.6,20356.0
+2026-11-29T19:56:48Z,394,C,0.876,-1.094,1.0,1.0,z=-1.09 sur 25 pas : prix sous sa moyenne -> achat,1972.81,1100.0,20356.0
