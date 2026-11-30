@@ -128,7 +128,9 @@ const CFG = {
   SHOW_POINTS: 150,       // nb de points de prix affiches dans les graphiques de signal
   // copie de PARAMS de scripts/algorithm.py : garde-les identiques
   PARAMS: { A:{n:50,k:1,bias:0}, B:{n:75,k:3,bias:0.1}, C:{n:25,k:1,bias:0} },
-  MARKET_URL: "https://raw.githubusercontent.com/exofri/ensim-trade-center/refs/heads/main/docs/data/market.json"
+  MARKET_URL: "https://raw.githubusercontent.com/exofri/ensim-trade-center/refs/heads/main/docs/data/market.json",
+  // mes journaux, lus directement dans mon depot (toujours a jour, meme si le site Pages n'est pas reconstruit)
+  DATA_URL: "https://raw.githubusercontent.com/jaures-BUSINESS-INTELLIGENCE/ensim-trader/refs/heads/main/docs/data/"
 };
 </script>
 
@@ -367,8 +369,12 @@ function gaugeSVG(z,k,bias){
   let market,baseText="",logText="";
   try{market=JSON.parse(await getText(CFG.MARKET_URL));}
   catch(e){document.getElementById("stamp").textContent="Impossible de charger le marché ("+e.message+"). Vérifie MARKET_URL dans le bloc CFG, puis recharge la page.";return;}
-  try{baseText=await getText("data/baselines_log.csv");}catch(e){}
-  try{logText=await getText("data/decision_log.csv");}catch(e){}
+  async function loadLog(name){
+    try{ return await getText(CFG.DATA_URL+name+"?v="+Date.now()); }   // version du depot
+    catch(e){ try{ return await getText("data/"+name); }catch(e2){ return ""; } }  // secours : copie du site
+  }
+  baseText=await loadLog("baselines_log.csv");
+  logText=await loadLog("decision_log.csv");
   const base=parseCSV(baseText).map(r=>({...r,t:+r.market_t,total:+r.total_value,money:+r.money,A:+r.A,B:+r.B,C:+r.C}));
   const log=parseCSV(logText);
   const hist=market.history,last=hist[hist.length-1],col=COL();
