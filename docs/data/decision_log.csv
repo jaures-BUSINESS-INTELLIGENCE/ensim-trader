@@ -92,3 +92,6 @@ run_at,market_t,product,price,z,raw_signal,decision,reason,money,units,total_val
 2026-12-16T15:28:15Z,427,A,4.6339,-0.786,0.786,0.026,z=-0.79 sur 50 pas : prix sous sa moyenne -> achat (limite par le garde-fou),61.86,1285.5,19782.57
 2026-12-16T15:28:15Z,427,B,11.2098,-1.389,0.563,0.011,z=-1.39 sur 75 pas : prix sous sa moyenne -> achat (limite par le garde-fou),61.86,1049.2190661647162,19782.57
 2026-12-16T15:28:15Z,427,C,1.0414,0.722,-0.722,-0.722,z=+0.72 sur 25 pas : prix au-dessus de sa moyenne -> vente,61.86,1922.7,19782.57
+2026-12-16T22:47:49Z,428,A,4.6574,-0.736,0.736,0.131,z=-0.74 sur 50 pas : prix sous sa moyenne -> achat (limite par le garde-fou),110.9,1288.1,19900.74
+2026-12-16T22:47:49Z,428,B,11.3334,-1.196,0.499,0.054,z=-1.20 sur 75 pas : prix sous sa moyenne -> achat (limite par le garde-fou),110.9,1050.319066164716,19900.74
+2026-12-16T22:47:49Z,428,C,1.0197,0.658,-0.658,-0.658,z=+0.66 sur 25 pas : prix au-dessus de sa moyenne -> vente,110.9,1850.5,19900.74
