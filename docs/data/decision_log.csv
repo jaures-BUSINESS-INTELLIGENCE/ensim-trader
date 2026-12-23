@@ -176,3 +176,6 @@ run_at,market_t,product,price,z,raw_signal,decision,reason,money,units,total_val
 2026-12-22T22:08:47Z,455,A,5.0621,0.157,-0.0,-0.0,z=+0.16 sur 50 pas : prix au-dessus de sa moyenne -> aucun ordre,1704.14,0.0,22240.27
 2026-12-22T22:08:47Z,455,B,12.3679,0.702,-0.134,-0.134,z=+0.70 sur 75 pas : prix au-dessus de sa moyenne -> vente,1704.14,1501.7375980663685,22240.27
 2026-12-22T22:08:47Z,455,C,0.8073,0.242,-0.242,-0.242,z=+0.24 sur 25 pas : prix au-dessus de sa moyenne -> vente,1704.14,2431.3000000000006,22240.27
+2026-12-23T02:33:31Z,456,A,4.9346,-0.147,0.147,0.147,z=-0.15 sur 50 pas : prix sous sa moyenne -> achat,1889.37,0.0,22244.45
+2026-12-23T02:33:31Z,456,B,12.4199,0.797,-0.166,-0.166,z=+0.80 sur 75 pas : prix au-dessus de sa moyenne -> vente,1889.37,1488.3375980663684,22244.45
+2026-12-23T02:33:31Z,456,C,0.7769,-0.009,0.009,0.009,z=-0.01 sur 25 pas : prix sous sa moyenne -> achat,1889.37,2407.100000000001,22244.45
